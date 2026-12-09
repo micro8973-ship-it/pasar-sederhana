@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pasar Sederhana</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="namaToko">Pasar Sederhana</h1>
+    <button id="btnKeranjang" class="btn-keranjang" aria-label="Buka keranjang">
+      🛒 <span id="jumlahKeranjang" class="lencana">0</span>
+    </button>
+  </header>
+
+  <main class="wadah">
+    <input id="cari" class="pencarian" type="search" placeholder="Cari produk...">
+    <p id="statusMuat" class="info">Memuat produk...</p>
+    <section id="daftarProduk" class="grid"></section>
+  </main>
+
+  <!-- Panel keranjang + checkout -->
+  <div id="panelKeranjang" class="panel" hidden>
+    <div class="panel-isi">
+      <div class="panel-kepala">
+        <h2>Keranjang</h2>
+        <button class="btn-tutup" data-tutup aria-label="Tutup">✕</button>
+      </div>
+      <div id="isiKeranjang"></div>
+      <div class="total-baris"><span>Total</span><strong id="totalKeranjang">Rp0</strong></div>
+
+      <form id="formCheckout" class="form">
+        <h3>Data Pengiriman</h3>
+        <label>Nama
+          <input name="nama" required maxlength="100" autocomplete="name">
+        </label>
+        <label>No. HP / WhatsApp
+          <input name="hp" required inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx" autocomplete="tel">
+        </label>
+        <label>Alamat lengkap
+          <textarea name="alamat" required maxlength="300" rows="3" autocomplete="street-address"></textarea>
+        </label>
+        <label>Catatan (opsional)
+          <input name="catatan" maxlength="200">
+        </label>
+        <button type="submit" class="btn-utama" id="btnPesan">Buat Pesanan</button>
+        <p id="pesanCheckout" class="pesan"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Panel pesanan berhasil -->
+  <div id="panelSukses" class="panel" hidden>
+    <div class="panel-isi sukses">
+      <h2>Pesanan berhasil dibuat 🎉</h2>
+      <p>Nomor pesanan: <strong id="noPesanan"></strong></p>
+      <p>Total: <strong id="totalPesanan"></strong></p>
+      <p class="info">Lanjutkan konfirmasi &amp; pembayaran lewat WhatsApp penjual.</p>
+      <a id="linkWa" class="btn-utama" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+      <button class="btn-kedua" data-tutup>Kembali belanja</button>
+    </div>
+  </div>
+
+  <footer class="kaki"><a href="admin.html">Halaman admin</a></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/toko.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin Toko</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Admin Toko</h1>
+    <button id="btnKeluar" class="btn-kedua kecil" hidden>Keluar</button>
+  </header>
+
+  <main class="wadah">
+    <!-- Login -->
+    <section id="halLogin" class="kotak kotak-login">
+      <h2>Masuk Admin</h2>
+      <form id="formLogin" class="form">
+        <label>Password
+          <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button class="btn-utama" type="submit" id="btnMasuk">Masuk</button>
+        <p id="pesanLogin" class="pesan"></p>
+      </form>
+    </section>
+
+    <!-- Dashboard admin -->
+    <section id="halAdmin" hidden>
+      <nav class="tab">
+        <button class="tab-btn aktif" data-tab="tabProduk">Produk</button>
+        <button class="tab-btn" data-tab="tabPesanan">Pesanan</button>
+      </nav>
+
+      <div id="tabProduk" class="tab-isi">
+        <form id="formProduk" class="form kotak">
+          <h3 id="judulForm">Tambah Produk</h3>
+          <input type="hidden" name="produkId">
+          <label>Nama produk
+            <input name="nama" required maxlength="100">
+          </label>
+          <div class="dua-kolom">
+            <label>Harga (Rp)<input name="harga" type="number" min="0" required></label>
+            <label>Stok<input name="stok" type="number" min="0" step="1" required></label>
+          </div>
+          <label>Link gambar (https://...)
+            <input name="gambar" type="url" maxlength="500" placeholder="https://...">
+          </label>
+          <label>Deskripsi
+            <textarea name="deskripsi" rows="2" maxlength="500"></textarea>
+          </label>
+          <label class="cek"><input type="checkbox" name="aktif" checked> Tampilkan di toko</label>
+          <div class="aksi">
+            <button class="btn-utama" type="submit" id="btnSimpan">Simpan</button>
+            <button class="btn-kedua" type="button" id="btnBatalEdit" hidden>Batal edit</button>
+          </div>
+          <p id="pesanProduk" class="pesan"></p>
+        </form>
+
+        <div class="tabel-wadah">
+          <table class="tabel">
+            <thead><tr><th>Produk</th><th>Harga</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="tabelProduk"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tabPesanan" class="tab-isi" hidden>
+        <button class="btn-kedua kecil" id="btnMuatPesanan">↻ Muat ulang</button>
+        <div id="daftarPesanan"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki"><a href="index.html">← Kembali ke toko</a></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
